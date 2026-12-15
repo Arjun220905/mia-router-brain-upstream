@@ -176,11 +176,18 @@ def test_bridge_routes_turns_and_sends_one_audio_sequence_per_turn(
 
     app.router.lifespan_context = lifespan
     report = verify_bridge(app, key, policy)
-    assert [trace["final_route"] for trace in traces] == [
-        "fast",
-        "strong",
-        "fallback",
-    ], traces
+    routes = [trace["final_route"] for trace in traces]
+    diagnostic = [
+        (
+            trace["turn_id"],
+            attempt["outcome"],
+            attempt["error_code"],
+            attempt["latency_ms"],
+        )
+        for trace in traces
+        for attempt in trace["attempts"]
+    ]
+    assert routes == ["fast", "strong", "fallback"], diagnostic
     assert "friday" in report[0]["answer"].lower()
     assert re.search(r"\b(?:10|ten)\s*(?:%|percent)", report[1]["answer"], re.I)
     assert re.search(r"\b(?:2|two)\s*(?:%|percent)", report[1]["answer"], re.I)

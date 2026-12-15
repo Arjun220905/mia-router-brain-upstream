@@ -49,7 +49,7 @@ def test_check_config_uses_custom_models_and_honors_explicit_override(
             'provider = "openai"\nname = "gpt-4.1-mini"',
             'provider = "gemini"\nname = "my-fast-model"',
         ).replace(
-            'provider = "openai"\nname = "gpt-5-mini"',
+            'provider = "openai"\nname = "gpt-5.4-mini"',
             'provider = "anthropic"\nname = "my-strong-model"',
         )
     )

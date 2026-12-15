@@ -55,7 +55,7 @@ Set `provider` separately in `[fast]` and `[strong]`. Existing configs use OpenA
 
 | Provider | Key in your local environment | Model or endpoint |
 | --- | --- | --- |
-| `openai` | `OPENAI_API_KEY` | Default models in the supplied policy |
+| `openai` | `OPENAI_API_KEY` | `gpt-4.1-mini` fast and `gpt-5.4-mini` strong. The strong default uses `reasoning_effort = "none"` for Chat Completions tool calls. |
 | `gemini` | `GEMINI_API_KEY` or `GOOGLE_API_KEY` | `gemini-3.1-flash-lite` with `reasoning_effort = "minimal"` |
 | `anthropic` | `ANTHROPIC_API_KEY` | A Claude model with structured output and function calling |
 | `deepseek` | `DEEPSEEK_API_KEY` | A Chat Completions model such as `deepseek-flash`. This integration disables thinking |

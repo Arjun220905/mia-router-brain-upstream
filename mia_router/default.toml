@@ -26,9 +26,9 @@ max_completion_tokens = 220
 
 [strong]
 provider = "openai"
-name = "gpt-5-mini"
-input_usd_per_million = 0.25
-output_usd_per_million = 2.0
-# Remove or change reasoning_effort if the selected model does not support it.
-reasoning_effort = "minimal"
+name = "gpt-5.4-mini"
+input_usd_per_million = 0.75
+output_usd_per_million = 4.5
+# GPT-5.4 requires reasoning_effort = "none" for tools in Chat Completions.
+reasoning_effort = "none"
 max_completion_tokens = 400

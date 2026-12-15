@@ -107,7 +107,7 @@ async def test_tool_uses_shared_executor_and_counts_both_model_calls(provider):
             await submit(host, turn("Check the rollout registry for Orion."))
             assert spoken == ["Start with a 10% canary."]
             assert any(e.type == EventType.TOOL_COMPLETED for e in host.events)
-            assert traces[0]["estimated_model_cost_usd"] == 0.00013
+            assert traces[0]["estimated_model_cost_usd"] == 0.00033
             assert traces[0]["attempts"][0]["requests"] == 2
 
 
