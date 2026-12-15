@@ -26,7 +26,7 @@ class SpeechFixture:
         pass
 
 
-def verify_bridge(app, key, policy):
+def verify_bridge(app, key, policy, *, delivery_timeout=30):
     auth = {"Authorization": f"Bearer {key}"}
     prompts = [
         (
@@ -63,7 +63,7 @@ def verify_bridge(app, key, policy):
                     "timestamp": index,
                 }
                 assert client.post(f"{route}/turns", headers=auth, json=turn).is_success
-                deadline = time.monotonic() + 30
+                deadline = time.monotonic() + delivery_timeout
                 while time.monotonic() < deadline:
                     state = client.get(route, headers=auth).json()
                     if index == 1 and app.state.records[sid].policy.background:
@@ -175,7 +175,8 @@ def test_bridge_routes_turns_and_sends_one_audio_sequence_per_turn(
             yield
 
     app.router.lifespan_context = lifespan
-    report = verify_bridge(app, key, policy)
+    # Each speech chunk can take up to 30 seconds to start streaming.
+    report = verify_bridge(app, key, policy, delivery_timeout=90 if live else 30)
     routes = [trace["final_route"] for trace in traces]
     diagnostic = [
         (
